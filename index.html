@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reverse Brief — Geelong Property Hub × Antimony Studio</title>
+<meta name="description" content="Reverse brief: AI governance, data sovereignty and operating infrastructure for the Geelong Property Hub group. Prepared by Antimony Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --cream:#F9F3DC;
+  --paper:#EAE2C9;
+  --ink:#1E1E1E;
+  --blue:#3C64B1;
+  --pink:#E8729A;
+  --coral:#F98C82;
+  --lilac:#C3A9F0;
+  --peach:#F4BB98;
+  --white:#FFFFFF;
+  --grey:#6E6A60;
+  --grey-mid:#8C877B;
+  --hair:rgba(30,30,30,0.12);
+  --hair-soft:rgba(30,30,30,0.07);
+  --page-w:794px;
+  --page-h:1123px;
+  --pad:56px;
+}
+
+html{font-size:10px;scroll-behavior:smooth}
+
+body{
+  background:#CFC8B4;
+  font-family:'Hanken Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  padding:0 0 80px;
+}
+
+/* ─── Page ─── */
+.page{
+  width:var(--page-w);
+  min-height:var(--page-h);
+  background:var(--cream);
+  margin:24px auto;
+  padding:var(--pad) var(--pad) 76px;
+  position:relative;
+  overflow:hidden;
+  page-break-after:always;
+  break-after:page;
+  box-shadow:0 4px 40px rgba(0,0,0,0.16);
+}
+.page.dark{background:var(--ink);color:var(--cream)}
+.page.paper{background:var(--paper)}
+
+/* ─── Running head / foot ─── */
+.rh{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:0.92rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--grey-mid);
+  padding-bottom:10px;border-bottom:1px solid var(--hair);margin-bottom:34px;
+}
+.dark .rh{color:rgba(249,243,220,0.5);border-bottom-color:rgba(249,243,220,0.18)}
+.rh-logo{height:20px;width:auto;display:block}
+.rf{
+  position:absolute;bottom:30px;left:var(--pad);right:var(--pad);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:0.84rem;color:var(--grey-mid);
+  padding-top:10px;border-top:1px solid var(--hair-soft);
+}
+.rf .cats{display:flex;gap:14px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;font-size:0.76rem}
+.dark .rf{color:rgba(249,243,220,0.45);border-top-color:rgba(249,243,220,0.14)}
+
+/* ─── Type ─── */
+.eyebrow{
+  font-size:0.92rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:16px;
+}
+.eyebrow.pink{color:var(--pink)} .eyebrow.coral{color:var(--coral)}
+.eyebrow.grey{color:var(--grey-mid)}
+.dark .eyebrow{color:var(--peach)}
+
+h1{font-size:4.6rem;font-weight:800;letter-spacing:-0.035em;line-height:1.02}
+h2{font-size:2.9rem;font-weight:800;letter-spacing:-0.025em;line-height:1.08;margin-bottom:14px}
+h3{font-size:1.65rem;font-weight:700;letter-spacing:-0.012em;line-height:1.22;margin-bottom:8px}
+h4{font-size:1.22rem;font-weight:700;letter-spacing:0.01em;line-height:1.3;margin-bottom:6px}
+
+.lede{font-size:1.5rem;font-weight:400;line-height:1.5;color:var(--grey)}
+p{font-size:1.16rem;line-height:1.62;color:var(--grey);margin-bottom:11px}
+.dark p,.dark .lede{color:rgba(249,243,220,0.78)}
+p strong,li strong{color:var(--ink);font-weight:700}
+.dark p strong{color:var(--cream)}
+p:last-child{margin-bottom:0}
+.sm{font-size:1.02rem;line-height:1.55}
+.xs{font-size:0.9rem;line-height:1.5;color:var(--grey-mid)}
+
+ul,ol{margin:0 0 11px 17px}
+li{font-size:1.14rem;line-height:1.58;color:var(--grey);margin-bottom:6px}
+li::marker{color:var(--blue)}
+
+.hl{background:var(--peach);padding:1px 7px;border-radius:20px;color:var(--ink);font-weight:600;white-space:nowrap}
+.hl.blue{background:var(--blue);color:var(--cream)}
+.hl.pink{background:var(--pink);color:var(--white)}
+.hl.lilac{background:var(--lilac)}
+.hl.coral{background:var(--coral);color:var(--white)}
+
+.rule{height:1px;background:var(--hair);margin:26px 0}
+.rule.tight{margin:16px 0}
+
+/* ─── Periodic tile ─── */
+.tile{
+  width:78px;height:78px;border:2px solid var(--ink);border-radius:9px;
+  padding:7px 8px;display:flex;flex-direction:column;justify-content:space-between;flex:none;
+}
+.tile .no{font-size:0.82rem;font-weight:700;letter-spacing:0.04em}
+.tile .sym{font-size:2.6rem;font-weight:800;letter-spacing:-0.03em;line-height:0.9}
+.tile .nm{font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase}
+.dark .tile{border-color:var(--peach);color:var(--peach)}
+.tile.sm{width:52px;height:52px;border-width:1.5px;border-radius:6px;padding:5px 6px}
+.tile.sm .sym{font-size:1.7rem} .tile.sm .no{font-size:0.66rem} .tile.sm .nm{font-size:0.55rem}
+
+/* ─── Blocks ─── */
+.block{border-radius:12px;padding:20px 22px}
+.b-blue{background:var(--blue);color:var(--cream)}
+.b-pink{background:var(--pink);color:var(--white)}
+.b-lilac{background:var(--lilac);color:var(--ink)}
+.b-peach{background:var(--peach);color:var(--ink)}
+.b-coral{background:var(--coral);color:var(--white)}
+.b-ink{background:var(--ink);color:var(--cream)}
+.b-paper{background:var(--paper)}
+.b-white{background:var(--white);border:1px solid var(--hair-soft)}
+.b-outline{background:transparent;border:1.5px solid var(--ink)}
+.block h3,.block h4{margin-bottom:7px}
+.b-blue p,.b-ink p,.b-pink p,.b-coral p{color:rgba(255,255,255,0.86)}
+.b-blue h3,.b-blue h4,.b-ink h3,.b-ink h4,.b-pink h3,.b-pink h4,.b-coral h3,.b-coral h4{color:inherit}
+.b-blue li,.b-ink li{color:rgba(255,255,255,0.86)}
+.b-blue li::marker,.b-ink li::marker{color:var(--peach)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.grid-21{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.grid-12{display:grid;grid-template-columns:1fr 1.6fr;gap:18px}
+
+/* ─── Numbered strip ─── */
+.strip{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--hair-soft)}
+.strip:first-of-type{border-top:none}
+.strip .n{
+  font-size:1.5rem;font-weight:800;color:var(--blue);flex:none;width:34px;line-height:1.1;
+  letter-spacing:-0.02em;
+}
+.strip .n.pink{color:var(--pink)} .strip .n.coral{color:var(--coral)}
+
+/* ─── Timeline ─── */
+.tl{display:flex;gap:0;margin:18px 0}
+.tl .node{flex:1;padding:0 12px 0 0;position:relative}
+.tl .node .dot{width:11px;height:11px;border-radius:50%;background:var(--blue);margin-bottom:9px}
+.tl .node.hot .dot{background:var(--coral)}
+.tl .node .dd{font-size:1.05rem;font-weight:800;letter-spacing:-0.01em;margin-bottom:3px}
+.tl .node .tx{font-size:0.92rem;line-height:1.45;color:var(--grey)}
+.tl .node::before{content:"";position:absolute;top:5px;left:0;right:0;height:1px;background:var(--hair)}
+.tl .node .dot{position:relative;z-index:1}
+
+/* ─── Editable fields ─── */
+.q{margin-bottom:15px}
+.q-label{font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:3px;line-height:1.35}
+.q-help{font-size:0.9rem;color:var(--grey-mid);margin-bottom:6px;line-height:1.4}
+.fld{
+  background:var(--white);border:1px solid var(--hair);border-radius:7px;
+  padding:9px 11px;font-size:1.06rem;line-height:1.5;color:var(--ink);
+  min-height:38px;outline:none;transition:border-color .18s,box-shadow .18s;
+  font-family:inherit;width:100%;
+}
+.fld:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(60,100,177,0.13)}
+.fld:empty::before{content:attr(data-ph);color:#B4AE9E;pointer-events:none}
+.fld.tall{min-height:74px}
+.fld.xtall{min-height:104px}
+.fld.short{min-height:34px}
+
+.opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.opt{
+  font-size:0.98rem;font-weight:600;padding:6px 13px;border-radius:20px;
+  border:1.5px solid var(--hair);background:var(--white);cursor:pointer;
+  transition:all .16s;user-select:none;color:var(--grey);
+}
+.opt:hover{border-color:var(--blue);color:var(--blue)}
+.opt.on{background:var(--blue);border-color:var(--blue);color:var(--cream)}
+.opt.on.pink{background:var(--pink);border-color:var(--pink);color:var(--white)}
+
+.owner{
+  display:inline-block;font-size:0.76rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  padding:3px 9px;border-radius:20px;background:var(--lilac);color:var(--ink);margin-left:8px;vertical-align:middle;
+}
+.owner.b{background:var(--peach)} .owner.c{background:var(--coral);color:var(--white)}
+
+.sect-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.sect-head .letter{
+  width:40px;height:40px;border-radius:9px;background:var(--ink);color:var(--cream);
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;flex:none;
+}
+
+/* ─── Toolbar ─── */
+.bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:99;
+  background:rgba(30,30,30,0.96);backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  padding:11px 16px;border-top:1px solid rgba(249,243,220,0.14);
+}
+.bar .status{font-size:0.92rem;color:rgba(249,243,220,0.5);margin-right:8px;font-weight:500}
+.btn{
+  font-family:inherit;font-size:0.98rem;font-weight:700;letter-spacing:0.02em;
+  padding:9px 17px;border-radius:22px;border:1.5px solid rgba(249,243,220,0.3);
+  background:transparent;color:var(--cream);cursor:pointer;transition:all .18s;
+}
+.btn:hover{border-color:var(--peach);color:var(--peach)}
+.btn.p{background:var(--peach);border-color:var(--peach);color:var(--ink)}
+.btn.p:hover{background:var(--coral);border-color:var(--coral);color:var(--white)}
+
+/* ─── Atom motif ─── */
+.atom{position:absolute;opacity:0.13;pointer-events:none}
+
+/* ─── Print ─── */
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff;padding:0}
+  .bar{display:none !important}
+  .page{
+    margin:0;box-shadow:none;width:210mm;min-height:296mm;
+    padding:14mm 14mm 19mm;
+    page-break-after:always;break-after:page;
+  }
+  .page:last-child{page-break-after:auto}
+  .fld{border-color:#C9C3B2;background:#fff}
+  .fld:empty::before{content:""}
+  .opt{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+}
+
+@media screen and (max-width:840px){
+  .page{width:100%;padding:26px 20px 66px;margin:10px auto}
+  h1{font-size:3.2rem} h2{font-size:2.2rem}
+  .grid2,.grid3,.grid-21,.grid-12{grid-template-columns:1fr}
+  .tl{flex-direction:column;gap:12px}
+  .tl .node::before{display:none}
+}
+</style>
+</head>
+<body>
+<!-- ══════════ 01 COVER ══════════ -->
+<div class="page dark">
+  <svg class="atom" style="top:-90px;right:-110px;width:420px;height:420px" viewBox="0 0 200 200" fill="none" stroke="#F4BB98" stroke-width="1.1">
+    <ellipse cx="100" cy="100" rx="86" ry="34"/>
+    <ellipse cx="100" cy="100" rx="86" ry="34" transform="rotate(60 100 100)"/>
+    <ellipse cx="100" cy="100" rx="86" ry="34" transform="rotate(120 100 100)"/>
+    <circle cx="100" cy="100" r="9" fill="#F4BB98" stroke="none"/>
+  </svg>
+
+  <div class="rh">
+    <img src="data:image/png;base64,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" alt="Antimony" class="rh-logo">
+    <span>Confidential</span>
+  </div>
+
+  <h1 style="color:var(--cream);max-width:660px;margin-top:38px;margin-bottom:26px">
+    The intelligence layer is the only part of your business that isn't shared.
+  </h1>
+
+  <p class="lede" style="max-width:560px;margin-bottom:34px">
+    AI governance, data sovereignty and operating infrastructure for the Geelong Property Hub group.
+  </p>
+
+  <div class="eyebrow" style="margin-bottom:6px">Reverse Brief &nbsp;/&nbsp; No. 001</div>
+  <p class="sm" style="color:rgba(249,243,220,0.6);max-width:360px;margin-bottom:44px">Issued following discovery, 22 July 2026. To be completed, corrected and returned before proposal.</p>
+
+  <div class="rule" style="background:rgba(249,243,220,0.2)"></div>
+
+  <div class="grid3" style="gap:22px;margin-top:26px">
+    <div>
+      <div class="eyebrow" style="font-size:0.78rem;margin-bottom:7px">Prepared for</div>
+      <p class="sm" style="color:var(--cream);font-weight:700;margin-bottom:2px">Hannah Morey</p>
+      <p class="xs" style="color:rgba(249,243,220,0.55)">Head of HR &amp; Operations<br>Geelong Property Hub</p>
+    </div>
+    <div>
+      <div class="eyebrow" style="font-size:0.78rem;margin-bottom:7px">Prepared by</div>
+      <p class="sm" style="color:var(--cream);font-weight:700;margin-bottom:2px">Sam Hill</p>
+      <p class="xs" style="color:rgba(249,243,220,0.55)">Founder &amp; Managing Director<br>Antimony Studio</p>
+    </div>
+    <div>
+      <div class="eyebrow" style="font-size:0.78rem;margin-bottom:7px">Response requested</div>
+      <p class="sm" style="color:var(--cream);font-weight:700;margin-bottom:2px">Friday 31 July 2026</p>
+      <p class="xs" style="color:rgba(249,243,220,0.55)">Ahead of the group session<br>and written proposal</p>
+    </div>
+  </div>
+
+  <div class="rf">
+    <span>Reverse Brief 001 &nbsp;·&nbsp; GPH × Antimony</span>
+    <div class="cats"><span>Brand</span><span>Digital</span><span>Growth</span><span>AI</span></div>
+    <span>01</span>
+  </div>
+</div>
+
+
+<!-- ══════════ 02 HOW TO USE ══════════ -->
+<div class="page">
+  <div class="rh"><span>Geelong Property Hub × Antimony Studio</span><span>Reverse Brief 001</span></div>
+
+  <div class="eyebrow grey">Before you start</div>
+  <h2>How this document works.</h2>
+  <p class="lede" style="max-width:600px;margin-bottom:24px">
+    This is not a proposal. It is the document that makes the proposal accurate.
+  </p>
+
+  <div class="grid2" style="margin-bottom:20px">
+    <div class="block b-paper">
+      <h4>It is live and editable</h4>
+      <p class="sm">Type directly into any field. Your answers save to this browser automatically. Nothing is transmitted to Antimony until you send it.</p>
+    </div>
+    <div class="block b-paper">
+      <h4>It prints clean</h4>
+      <p class="sm">Use <span class="hl">Save as PDF</span> in the bar below to produce a formatted A4 document for circulation or the board pack.</p>
+    </div>
+    <div class="block b-paper">
+      <h4>It travels</h4>
+      <p class="sm">Share the link with anyone internally. Each person's answers stay on their own device, so send one owner per section rather than working in parallel.</p>
+    </div>
+    <div class="block b-paper">
+      <h4>It returns in one click</h4>
+      <p class="sm"><span class="hl">Copy responses</span> pulls every answer into a clean text block you can paste into an email, or use <span class="hl">Send to Antimony</span>.</p>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <h3>Who should answer what</h3>
+  <p class="sm" style="margin-bottom:14px">The brief is deliberately split. Most of it sits with you. Two sections need people who hold information you would have to guess at.</p>
+
+  <div class="strip">
+    <div class="n">A–C</div>
+    <div>
+      <h4>Operations and people <span class="owner">Hannah</span></h4>
+      <p class="sm">Objectives, entity map, current AI reality, adoption and team confidence. You already hold most of this.</p>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="n pink">D</div>
+    <div>
+      <h4>Compliance and risk posture <span class="owner c">Legal / AML lead</span></h4>
+      <p class="sm">Where the group has landed on Tranche 2, who carries the compliance officer role, and what the current position is on client data handling. This is the section most likely to change our recommendation.</p>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="n">E</div>
+    <div>
+      <h4>Systems and stack <span class="owner b">Operations / IT</span></h4>
+      <p class="sm">What actually runs the business day to day, and who administers it.</p>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="n coral">F–H</div>
+    <div>
+      <h4>Governance, budget shape, decision path <span class="owner c">Megan / Josh</span></h4>
+      <p class="sm">Decision rights, investment appetite and timing. These determine whether we propose a governance piece or a group infrastructure build.</p>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="block b-ink">
+    <h4 style="color:var(--peach)">One instruction that matters</h4>
+    <p class="sm">You will not be able to answer all of it. Please do not fill gaps with a best guess. Mark it <strong style="color:var(--cream)">unknown</strong> and move on. An honest gap tells us more about where the risk sits than a confident approximation, and it stops us building a proposal on a fiction.</p>
+  </div>
+
+  <div class="rf"><span>How this document works</span><div class="cats"><span>Brand</span><span>Digital</span><span>Growth</span><span>AI</span></div><span>02</span></div>
+</div>
+
+
+<!-- ══════════ 03 WHAT WE HEARD ══════════ -->
+<div class="page">
+  <div class="rh"><span>Geelong Property Hub × Antimony Studio</span><span>Reverse Brief 001</span></div>
+
+  <div class="eyebrow">Section 01 &nbsp;/&nbsp; Record</div>
+  <h2>What we heard.</h2>
+  <p class="lede" style="max-width:610px;margin-bottom:22px">
+    Our record of the 22 July discovery call. If any of this is wrong, correct it at the bottom of the next page. Everything downstream is built on it.
+  </p>
+
+  <div class="grid2" style="gap:13px">
+    <div class="block b-white">
+      <div class="eyebrow" style="font-size:0.76rem;margin-bottom:6px">The structure</div>
+      <p class="sm">GPH operates as a service entity behind independent agency brands. Marketing, operations and accounts are shared and centrally managed by roughly ten GPH staff. Oslo Property was established some five years after Armstrong to serve the premium end, and repositioned away from a price-point strategy toward client experience and marketing standard.</p>
+    </div>
+    <div class="block b-white">
+      <div class="eyebrow" style="font-size:0.76rem;margin-bottom:6px">The infrastructure</div>
+      <p class="sm">Approximately 25 lead agents supported by automated systems, documented SOPs and administrative capacity. The deliberate intent is that agents sell and build relationships rather than administrate. This is materially ahead of the market and it is the group's real asset.</p>
+    </div>
+    <div class="block b-white">
+      <div class="eyebrow" style="font-size:0.76rem;margin-bottom:6px">The AI reality</div>
+      <p class="sm">Individual experimentation, not organisational strategy. Airtable's built-in AI functions, Microsoft Copilot, and ad hoc use of frontier models. No policy, no shared boundary, no visibility over what data is being used or where it goes.</p>
+    </div>
+    <div class="block b-white">
+      <div class="eyebrow" style="font-size:0.76rem;margin-bottom:6px">The risk you named</div>
+      <p class="sm">You described the value of established perimeters: staff feel more comfortable operating inside a defined boundary, and the group reduces the risk of individuals going rogue. That framing is correct and it is the foundation of what follows.</p>
+    </div>
+    <div class="block b-peach">
+      <div class="eyebrow" style="font-size:0.76rem;margin-bottom:6px;color:var(--ink)">The pressure in the background</div>
+      <p class="sm" style="color:rgba(30,30,30,0.8)">Both sides noted the current load of AML compliance work. New financial year, budgets resetting, annual projects closing out. The timing is not incidental. It is the reason this conversation is happening now.</p>
+    </div>
+    <div class="block b-lilac">
+      <div class="eyebrow" style="font-size:0.76rem;margin-bottom:6px;color:var(--ink)">What we agreed</div>
+      <p class="sm" style="color:rgba(30,30,30,0.8)">A dedicated session with the wider team to walk through AI infrastructure and governance. This reverse brief first, signed off, to shape a proposal that is specific rather than generic. Value delivered either way, engagement or not.</p>
+    </div>
+  </div>
+
+  <div class="rule tight"></div>
+  <p class="xs">Source: discovery call, 22 July 2026, 15:01 AEST. Attendees Sam Hill (Antimony Studio) and Hannah Morey (Geelong Property Hub).</p>
+
+  <div class="rf"><span>What we heard</span><div class="cats"><span>Brand</span><span>Digital</span><span>Growth</span><span>AI</span></div><span>03</span></div>
+</div>
+
+
+<!-- ══════════ 04 CORRECTED READ ══════════ -->
+<div class="page">
+  <div class="rh"><span>Geelong Property Hub × Antimony Studio</span><span>Reverse Brief 001</span></div>
+
+  <div class="eyebrow coral">Section 02 &nbsp;/&nbsp; Correction</div>
+  <h2>Where our read has moved since the call.</h2>
+  <p class="lede" style="max-width:620px;margin-bottom:20px">
+    On the call, GPH was described as a service entity supporting three agencies. On review, the group looks considerably wider than that, and the difference changes the shape of the problem.
+  </p>
+
+  <div class="grid-12" style="align-items:start;margin-bottom:18px">
+    <div class="block b-outline">
+      <div class="eyebrow grey" style="font-size:0.76rem;margin-bottom:8px">Described on the call</div>
+      <p class="sm" style="margin-bottom:9px"><strong>Three agencies</strong></p>
+      <p class="sm" style="line-height:1.5">Armstrong Real Estate<br>Oslo Property<br>Oslo Property Bellarine</p>
+      <div class="rule tight"></div>
+      <p class="xs">Shared marketing, operations and accounts. One regulated activity: real estate agency.</p>
+    </div>
+    <div class="block b-blue">
+      <div class="eyebrow" style="font-size:0.76rem;margin-bottom:8px;color:var(--peach)">Visible on the public record</div>
+      <p class="sm" style="margin-bottom:9px;color:var(--cream)"><strong style="color:var(--cream)">A multi-entity group across at least three separately regulated activities</strong></p>
+      <div class="grid2" style="gap:6px 16px">
+        <p class="sm" style="line-height:1.55;color:rgba(255,255,255,0.88)">Armstrong Real Estate<br>Oslo Property<br>Oslo Property Bellarine<br>Lara Real Estate</p>
+        <p class="sm" style="line-height:1.55;color:rgba(255,255,255,0.88)">Property Hub Conveyancing<br>Property Hub Finance<br>Property Hub Build<br>Property Hub Project Marketing</p>
+      </div>
+      <div class="rule tight" style="background:rgba(249,243,220,0.25)"></div>
+      <p class="xs" style="color:rgba(249,243,220,0.72)">Conveyancing operating under a principal lawyer. Finance operating as an authorised credit representative. Trust accounting managed in house. Client data moving across all of it through a shared back office.</p>
+    </div>
+  </div>
+
+  <div class="block b-ink" style="margin-bottom:16px">
+    <h3 style="color:var(--peach)">Why the difference matters</h3>
+    <p class="sm">If GPH were three agencies sharing a marketing team, this would be a policy problem. Write an acceptable use document, run a training session, move on.</p>
+    <p class="sm">It is not that. A group that holds identity documents, source of funds evidence, legal matter files, credit assessments and trust account data inside one shared operating environment has an <strong style="color:var(--cream)">architecture</strong> problem, not a policy problem. The question is not what staff are allowed to do. It is what the systems permit them to do, what boundary exists between entities, and what record survives the interaction.</p>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Correct us. What is the actual entity and operating structure today?</div>
+    <div class="q-help">List every trading entity, what it does, whether it is separately licensed or regulated, and whether it sits inside the shared services model or outside it.</div>
+    <div class="fld xtall" contenteditable="true" data-key="entity_structure" data-ph="Entity, activity, licensing, shared or standalone…"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Anything else in our record of the call that is wrong or incomplete?</div>
+    <div class="fld tall" contenteditable="true" data-key="record_corrections" data-ph="Corrections to the previous page…"></div>
+  </div>
+
+  <div class="rf"><span>Where our read has moved</span><div class="cats"><span>Brand</span><span>Digital</span><span>Growth</span><span>AI</span></div><span>04</span></div>
+</div>
+
+
+<!-- ══════════ 05 DIAGNOSIS ══════════ -->
+<div class="page paper">
+  <div class="rh"><span>Geelong Property Hub × Antimony Studio</span><span>Reverse Brief 001</span></div>
+
+  <div class="eyebrow">Section 03 &nbsp;/&nbsp; Diagnosis</div>
+  <h2 style="max-width:640px">You systemised everything except the system your team now uses most.</h2>
+  <p class="lede" style="max-width:620px;margin-bottom:22px">
+    This is the Antimony point of view. It is not flattery and it is not a warning. It is what we think is actually happening.
+  </p>
+
+  <div class="strip">
+    <div class="n">01</div>
+    <div>
+      <h4>The advantage is structural, and it is real</h4>
+      <p class="sm">Most agencies of this size still run on individual memory and manual process. GPH does not. Shared marketing, shared operations, shared accounts, documented SOPs, automation underneath. Roughly 25 agents freed to sell. That model works because the shared layer is governed, consistent and owned by someone.</p>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="n">02</div>
+    <div>
+      <h4>AI entered underneath that model, not through it</h4>
+      <p class="sm">Copilot in one seat. Airtable AI in another. A frontier model open in a browser tab on a third. Every one of those is a judgement call made by an individual, at the moment of use, with no policy, no boundary, and no record. The most consequential system in the business is the only one that never went through the process everything else went through.</p>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="n pink">03</div>
+    <div>
+      <h4>The shared-service model produces one standard. Ungoverned AI produces thirty-five</h4>
+      <p class="sm">You built centralised marketing so that Armstrong, Oslo and Lara each read as themselves and read as intentional. Ungoverned AI reverses that quietly. Copy drifts. Tone flattens. Advice given to a vendor in one entity is generated on assumptions that belong to another. Nobody notices for six months because each individual output looks fine.</p>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="n coral">04</div>
+    <div>
+      <h4>Underneath the brand problem is a data problem</h4>
+      <p class="sm">Because the entities share a back office, staff move between entity contexts constantly. Conveyancing detail, finance detail, vendor detail and buyer detail sit within reach of the same person on the same afternoon. The model does not know which entity's data it is holding. In practice, neither does the person using it.</p>
+    </div>
+  </div>
+
+  <div class="rule tight"></div>
+
+  <div class="block b-ink">
+    <p style="font-size:1.5rem;line-height:1.42;color:var(--cream);font-weight:600;margin-bottom:9px">
+      The risk is not that someone uses AI badly. It is that nobody can say what was used, by whom, on whose data, or on what basis.
+    </p>
+    <p class="sm">In an unregulated business that is untidy. In a business providing designated services under a regime that commenced three weeks ago, that gap is the liability.</p>
+  </div>
+
+  <div class="rf"><span>Strategic diagnosis</span><div class="cats"><span>Brand</span><span>Digital</span><span>Growth</span><span>AI</span></div><span>05</span></div>
+</div>
+<!-- ══════════ 06 COMPLIANCE COLLISION ══════════ -->
+<div class="page">
+  <div class="rh"><span>Geelong Property Hub × Antimony Studio</span><span>Reverse Brief 001</span></div>
+
+  <div class="eyebrow coral">Section 04 &nbsp;/&nbsp; Timing</div>
+  <h2>The collision has already started.</h2>
+  <p class="lede" style="max-width:625px;margin-bottom:18px">
+    AML/CTF Tranche 2 brought real estate professionals into the reporting entity regime. Obligations commenced 1 July 2026. This brief is issued on day twenty-four.
+  </p>
+
+  <div class="tl">
+    <div class="node">
+      <div class="dot"></div>
+      <div class="dd">31 Mar 2026</div>
+      <div class="tx">AUSTRAC enrolment opened for Tranche 2 entities.</div>
+    </div>
+    <div class="node hot">
+      <div class="dot"></div>
+      <div class="dd">1 Jul 2026</div>
+      <div class="tx">Obligations commenced. CDD, screening, monitoring and reporting live from this date.</div>
+    </div>
+    <div class="node hot">
+      <div class="dot"></div>
+      <div class="dd">29 Jul 2026</div>
+      <div class="tx">Enrolment deadline. Five days from the issue of this document.</div>
+    </div>
+    <div class="node">
+      <div class="dot"></div>
+      <div class="dd">Ongoing</div>
+      <div class="tx">CDD on every new customer, periodic review, staff training, annual reporting, seven-year record keeping.</div>
+    </div>
+  </div>
+
+  <div class="rule tight"></div>
+
+  <h3>What it collides with</h3>
+  <p class="sm" style="margin-bottom:14px">The reforms do not create an AI problem on their own. They create one because of what they oblige the group to collect, and where that material now sits.</p>
+
+  <div class="grid2" style="gap:13px;margin-bottom:16px">
+    <div class="block b-white">
+      <h4>Customer due diligence generates your most sensitive dataset</h4>
+      <p class="sm">Identity documents, beneficial ownership, source of funds evidence. This is material the group has never before collected systematically, and it now lands in the same working environment where staff are pasting into ungoverned tools.</p>
+    </div>
+    <div class="block b-white">
+      <h4>Multiple perimeters, one back office</h4>
+      <p class="sm">Agency, conveyancing and finance each carry their own regulatory obligations. The shared-service model that makes the group efficient is also what makes entity data boundaries hard to evidence.</p>
+    </div>
+    <div class="block b-white">
+      <h4>Seven-year record keeping is a retention obligation</h4>
+      <p class="sm">Consumer and prosumer AI tools carry retention and training policies the group does not control, cannot vary, and cannot produce evidence about on request.</p>
+    </div>
+    <div class="block b-white">
+      <h4>Privacy sits over the top of all of it</h4>
+      <p class="sm">Reforms to the Privacy Act have raised the floor on how personal information is handled and disclosed. Pasting a vendor's circumstances into an unapproved tool is a disclosure decision made by whoever happens to be at the keyboard.</p>
+    </div>
+  </div>
+
+  <div class="block b-peach">
+    <h4>What we are not saying</h4>
+    <p class="sm" style="color:rgba(30,30,30,0.82)">Antimony is not a law firm and this is not legal advice. Your specific obligations, enrolment position and program design should be confirmed with your principal lawyer and your AML adviser, and we would expect them in the room for the next conversation. What we are naming is narrower and squarely ours: the operational and data-architecture consequence of those obligations, and the fact that an ungoverned intelligence layer sitting on top of newly regulated data is a problem no policy document will fix.</p>
+  </div>
+
+  <div class="rf"><span>The compliance collision</span><div class="cats"><span>Brand</span><span>Digital</span><span>Growth</span><span>AI</span></div><span>06</span></div>
+</div>
+
+
+<!-- ══════════ 07 COST OF INACTION ══════════ -->
+<div class="page dark">
+  <div class="rh"><span>Geelong Property Hub × Antimony Studio</span><span>Reverse Brief 001</span></div>
+
+  <div class="eyebrow">Section 05 &nbsp;/&nbsp; Exposure</div>
+  <h2 style="color:var(--cream)">The cost of leaving this alone.</h2>
+  <p class="lede" style="max-width:600px;margin-bottom:24px">
+    Four costs. Only one of them is the one people talk about, and it is not the most likely.
+  </p>
+
+  <div class="grid2" style="gap:13px">
+    <div class="block" style="background:rgba(249,243,220,0.07);border:1px solid rgba(249,243,220,0.16)">
+      <div class="eyebrow" style="font-size:0.76rem;margin-bottom:7px;color:var(--coral)">01 &nbsp;Regulatory</div>
+      <h4 style="color:var(--cream)">An evidentiary gap you cannot close after the fact</h4>
+      <p class="sm">If a matter is examined, the question is not whether staff used AI. It is whether the group can show what data was handled, under what control, and with what record. Logs cannot be reconstructed retrospectively. Every week without them is a week that stays permanently unevidenced.</p>
+    </div>
+    <div class="block" style="background:rgba(249,243,220,0.07);border:1px solid rgba(249,243,220,0.16)">
+      <div class="eyebrow" style="font-size:0.76rem;margin-bottom:7px;color:var(--peach)">02 &nbsp;Commercial</div>
+      <h4 style="color:var(--cream)">Output quality drifts below the standard you built</h4>
+      <p class="sm">Oslo was repositioned around client experience and marketing standard. That position is defended by consistency. Thirty-five people generating copy against thirty-five private definitions of the brand erodes it slowly enough that nobody raises it until the premium stops holding.</p>
+    </div>
+    <div class="block" style="background:rgba(249,243,220,0.07);border:1px solid rgba(249,243,220,0.16)">
+      <div class="eyebrow" style="font-size:0.76rem;margin-bottom:7px;color:var(--lilac)">03 &nbsp;Retention</div>
+      <h4 style="color:var(--cream)">Your infrastructure advantage stops compounding</h4>
+      <p class="sm">Agents join GPH because the platform makes them better. If the next generation of that platform is something each agent has to assemble alone, the differentiator flattens. Competitors who solve it properly will use it in recruitment conversations, and it is an easy story to tell.</p>
+    </div>
+    <div class="block" style="background:rgba(249,243,220,0.07);border:1px solid rgba(249,243,220,0.16)">
+      <div class="eyebrow" style="font-size:0.76rem;margin-bottom:7px;color:var(--pink)">04 &nbsp;Structural</div>
+      <h4 style="color:var(--cream)">Habits set, then have to be broken</h4>
+      <p class="sm">Every month of unmanaged use embeds workflows, shortcuts and expectations that later have to be unwound. Governance introduced into a vacuum is adopted. Governance introduced over eighteen months of established habit is resisted, and the resistance is legitimate.</p>
+    </div>
+  </div>
+
+  <div class="rule" style="background:rgba(249,243,220,0.2)"></div>
+
+  <p style="font-size:1.42rem;line-height:1.45;color:var(--cream);font-weight:600;max-width:640px">
+    The window is not defined by the enrolment deadline. It is defined by how long it takes for informal AI use to become the way the group works.
+  </p>
+  <p class="sm" style="margin-top:9px;max-width:620px">On current trajectory that is a matter of months, not years. Acting while the behaviour is still forming costs a fraction of what it costs to correct.</p>
+
+  <div class="rf"><span>Cost of inaction</span><div class="cats"><span>Brand</span><span>Digital</span><span>Growth</span><span>AI</span></div><span>07</span></div>
+</div>
+
+
+<!-- ══════════ 08 OPPORTUNITY ══════════ -->
+<div class="page">
+  <div class="rh"><span>Geelong Property Hub × Antimony Studio</span><span>Reverse Brief 001</span></div>
+
+  <div class="eyebrow">Section 06 &nbsp;/&nbsp; Opportunity</div>
+  <h2>You have already proved this thesis once.</h2>
+  <p class="lede" style="max-width:630px;margin-bottom:22px">
+    Centralise the boring, free the agents, hold the standard. It worked for marketing, operations and accounts. The same move is available on intelligence, and almost nobody in the market has made it yet.
+  </p>
+
+  <div class="grid2" style="gap:13px;margin-bottom:18px">
+    <div class="block b-blue">
+      <div class="eyebrow" style="font-size:0.76rem;margin-bottom:7px;color:var(--peach)">Outcome 01</div>
+      <h4 style="color:var(--cream)">A defensible position</h4>
+      <p class="sm">Not a policy in a folder. A working environment where the boundary is enforced by the system, the record is generated automatically, and the answer to a regulator or a client is produced rather than assembled.</p>
+    </div>
+    <div class="block b-pink">
+      <div class="eyebrow" style="font-size:0.76rem;margin-bottom:7px;color:var(--white)">Outcome 02</div>
+      <h4 style="color:var(--white)">One standard, thirty-five people</h4>
+      <p class="sm">Brand voice, SOPs, compliance language and market positioning encoded once, then applied to every output automatically. The shared-service logic extended to the layer that now writes most of what leaves the building.</p>
+    </div>
+    <div class="block b-lilac">
+      <div class="eyebrow" style="font-size:0.76rem;margin-bottom:7px;color:var(--ink)">Outcome 03</div>
+      <h4>A retention and recruitment asset</h4>
+      <p class="sm" style="color:rgba(30,30,30,0.8)">You already recruit on infrastructure. A governed intelligence layer that makes a good agent measurably faster is the sharpest version of that pitch available right now, and it is very hard for an independent to match.</p>
+    </div>
+    <div class="block b-peach">
+      <div class="eyebrow" style="font-size:0.76rem;margin-bottom:7px;color:var(--ink)">Outcome 04</div>
+      <h4>Something to bring to the next partner business</h4>
+      <p class="sm" style="color:rgba(30,30,30,0.8)">The group grows by absorbing businesses into the Hub. A governed AI layer becomes part of what joining actually buys, alongside marketing, operations and accounts. It makes the Hub proposition harder to refuse and harder to copy.</p>
+    </div>
+  </div>
+
+  <div class="rule tight"></div>
+
+  <div class="q">
+    <div class="q-label">Which of those four is the one that would get this funded internally?</div>
+    <div class="q-help">Be blunt. We would rather build the proposal around the argument that actually moves your decision makers than around the one we find most interesting.</div>
+    <div class="opts" data-key="opportunity_priority" data-multi="true">
+      <div class="opt">Defensible compliance position</div>
+      <div class="opt">Consistency of output</div>
+      <div class="opt">Retention and recruitment</div>
+      <div class="opt">Group growth proposition</div>
+      <div class="opt">Something else</div>
+    </div>
+    <div class="fld short" contenteditable="true" data-key="opportunity_priority_note" data-ph="If something else, or if the real driver is different again…" style="margin-top:8px"></div>
+  </div>
+
+  <div class="rf"><span>The opportunity</span><div class="cats"><span>Brand</span><span>Digital</span><span>Growth</span><span>AI</span></div><span>08</span></div>
+</div>
+
+
+<!-- ══════════ 09 ARCHITECTURE HYPOTHESIS ══════════ -->
+<div class="page paper">
+  <div class="rh"><span>Geelong Property Hub × Antimony Studio</span><span>Reverse Brief 001</span></div>
+
+  <div class="eyebrow">Section 07 &nbsp;/&nbsp; Hypothesis</div>
+  <h2>What we think the answer looks like.</h2>
+  <p class="lede" style="max-width:620px;margin-bottom:20px">
+    A hypothesis, not a recommendation. It will change once sections A to H come back. We are putting it in writing so you can argue with it before we price it.
+  </p>
+
+  <div class="strip" style="border-top:none">
+    <div class="n">L1</div>
+    <div>
+      <h4>Governed access</h4>
+      <p class="sm">Single sign-on tied to your existing identity. Role and entity-based permissions, so an Oslo sales executive, a conveyancing paralegal and a finance broker do not share a context. Full prompt and output logging aligned to your record-keeping obligation. Rules on what content can leave the perimeter. Enterprise-tier agreements with zero data retention and appropriate data residency, contracted rather than assumed.</p>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="n pink">L2</div>
+    <div>
+      <h4>Curated intelligence</h4>
+      <p class="sm">Entity-scoped knowledge. Armstrong's market context stays with Armstrong. Conveyancing matter data does not surface to a sales seat. Brand voice, SOPs, appraisal method, compliance language and campaign standards encoded once and applied to every output. This is the layer that turns governance from a restriction into a reason people want to use it.</p>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="n coral">L3</div>
+    <div>
+      <h4>The sovereign zone</h4>
+      <p class="sm">Self-hosted, open-weight models for the narrow set of workloads that touch identity evidence and source of funds material under CDD, where nothing should leave your perimeter under any circumstance. Deliberately small, deliberately contained, deliberately not the front door.</p>
+    </div>
+  </div>
+
+  <div class="rule tight"></div>
+
+  <div class="block b-ink">
+    <div class="eyebrow" style="font-size:0.78rem;margin-bottom:8px;color:var(--peach)">A correction to what we said on the call</div>
+    <p class="sm">We described a private, self-hosted model as stage one. Having looked at the group's actual footprint, we would not lead with it, and we would rather say so now than defend it in front of your lawyer.</p>
+    <p class="sm">Self-hosting is the right answer for a specific and narrow class of workload. It is the wrong foundation for a group this size. It would cost you capability against the frontier, add operational load you would need to hire for, and solve a perceived risk rather than the one that will actually be examined. Nobody is going to ask whether your model ran on your own hardware. They are going to ask what record you hold.</p>
+    <p class="sm">The foundation should be governed access to models that are genuinely good, with the evidence trail built in from day one. The sovereign zone sits alongside that, not underneath it. <span class="hl">Same tiered logic, better architecture.</span></p>
+  </div>
+
+  <div class="q" style="margin-top:14px">
+    <div class="q-label">Does anything here conflict with a decision already made?</div>
+    <div class="q-help">Existing vendor commitments, an IT partner's position, a Microsoft licensing arrangement, or a view already formed at director level.</div>
+    <div class="fld tall" contenteditable="true" data-key="architecture_conflicts" data-ph="Existing commitments, constraints or positions we should know about…"></div>
+  </div>
+
+  <div class="rf"><span>Working hypothesis</span><div class="cats"><span>Brand</span><span>Digital</span><span>Growth</span><span>AI</span></div><span>09</span></div>
+</div>
+<!-- ══════════ 10 SECTION A + B ══════════ -->
+<div class="page">
+  <div class="rh"><span>The Brief &nbsp;/&nbsp; Sections A–B</span><span>Reverse Brief 001</span></div>
+
+  <div class="sect-head">
+    <div class="letter">A</div>
+    <div>
+      <h3 style="margin-bottom:1px">Commercial objective <span class="owner">Hannah</span></h3>
+      <p class="xs">What success actually looks like, in your words rather than ours.</p>
+    </div>
+  </div>
+  <div class="rule tight"></div>
+
+  <div class="q">
+    <div class="q-label">If this works, what is measurably different in twelve months?</div>
+    <div class="q-help">Avoid the word efficiency unless you can attach a number to it. Hours returned, listings won, compliance incidents avoided, agents retained, time from appraisal to campaign live.</div>
+    <div class="fld tall" contenteditable="true" data-key="a1" data-ph="In twelve months we would expect to see…"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">What is the single thing that would make this a failure, even if everything else went well?</div>
+    <div class="q-help">The answer here usually tells us more than the previous question.</div>
+    <div class="fld tall" contenteditable="true" data-key="a2" data-ph="This would be a failure if…"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Has the group attempted anything in this territory before?</div>
+    <div class="q-help">A policy, a trial, a vendor conversation, an internal working group. Including anything that stalled.</div>
+    <div class="fld tall" contenteditable="true" data-key="a3" data-ph="Previous attempts, and what happened…"></div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="sect-head">
+    <div class="letter" style="background:var(--blue)">B</div>
+    <div>
+      <h3 style="margin-bottom:1px">Entity, data and client journey <span class="owner">Hannah</span> <span class="owner b">Operations</span></h3>
+      <p class="xs">Where information lives and how it crosses the group.</p>
+    </div>
+  </div>
+  <div class="rule tight"></div>
+
+  <div class="q">
+    <div class="q-label">Trace one client end to end. Where does their data travel?</div>
+    <div class="q-help">A vendor lists with Oslo, finance is arranged through Property Hub Finance, conveyancing handles settlement. Which systems hold what, and who can see it at each stage?</div>
+    <div class="fld xtall" contenteditable="true" data-key="b1" data-ph="Stage by stage: system, who has access, what is shared…"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Are there formal data boundaries between entities today, or is access largely open to the shared services team?</div>
+    <div class="opts" data-key="b2">
+      <div class="opt">Formal, enforced by system</div>
+      <div class="opt">Informal, by convention</div>
+      <div class="opt">Largely open</div>
+      <div class="opt">Varies by entity</div>
+      <div class="opt">Unknown</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Which dataset would cause the most damage if it were handled carelessly?</div>
+    <div class="fld short" contenteditable="true" data-key="b3" data-ph="The dataset, and why…"></div>
+  </div>
+
+  <div class="rf"><span>Sections A–B</span><div class="cats"><span>Brand</span><span>Digital</span><span>Growth</span><span>AI</span></div><span>10</span></div>
+</div>
+
+
+<!-- ══════════ 11 SECTION C ══════════ -->
+<div class="page">
+  <div class="rh"><span>The Brief &nbsp;/&nbsp; Section C</span><span>Reverse Brief 001</span></div>
+
+  <div class="sect-head">
+    <div class="letter" style="background:var(--pink)">C</div>
+    <div>
+      <h3 style="margin-bottom:1px">Current AI reality <span class="owner">Hannah</span></h3>
+      <p class="xs">An honest audit. This section is only useful if it is uncomfortable.</p>
+    </div>
+  </div>
+  <div class="rule tight"></div>
+
+  <div class="q">
+    <div class="q-label">Which tools are in use across the group today, formally or informally?</div>
+    <div class="opts" data-key="c1" data-multi="true">
+      <div class="opt">Microsoft Copilot</div>
+      <div class="opt">Airtable AI</div>
+      <div class="opt">ChatGPT</div>
+      <div class="opt">Claude</div>
+      <div class="opt">Gemini</div>
+      <div class="opt">Canva AI</div>
+      <div class="opt">CRM-native AI</div>
+      <div class="opt">Transcription / notetakers</div>
+      <div class="opt">Copywriting tools</div>
+      <div class="opt">Image or listing tools</div>
+      <div class="opt">Others</div>
+    </div>
+    <div class="fld short" contenteditable="true" data-key="c1_note" data-ph="Anything else, and which are paid on a company account versus personal…" style="margin-top:8px"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Roughly what proportion of the ~35 staff use AI in their work weekly?</div>
+    <div class="opts" data-key="c2">
+      <div class="opt">Under a quarter</div>
+      <div class="opt">Around half</div>
+      <div class="opt">Most</div>
+      <div class="opt">Nearly everyone</div>
+      <div class="opt">No idea</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">What are they actually using it for?</div>
+    <div class="q-help">Listing copy, vendor reports, appraisal prep, buyer emails, social captions, meeting notes, contract review, market commentary, recruitment, anything else.</div>
+    <div class="fld tall" contenteditable="true" data-key="c3" data-ph="Task by task, and roughly who…"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">To the best of your knowledge, has client or vendor information been entered into any of these tools?</div>
+    <div class="q-help">This is not a trap. The answer for almost every agency in Australia right now is yes, and knowing the shape of it changes what we build first.</div>
+    <div class="opts" data-key="c4">
+      <div class="opt">Yes, we know it happens</div>
+      <div class="opt">Almost certainly, unconfirmed</div>
+      <div class="opt">We do not believe so</div>
+      <div class="opt">No visibility</div>
+    </div>
+    <div class="fld short" contenteditable="true" data-key="c4_note" data-ph="What kind of information, and in what context…" style="margin-top:8px"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Is there any current policy, guideline or training on AI use?</div>
+    <div class="fld short" contenteditable="true" data-key="c5" data-ph="What exists, when it was issued, and whether anyone follows it…"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Who in the group is furthest ahead on this, and who is most resistant?</div>
+    <div class="q-help">Names help. Early adopters become the pilot cohort. Sceptics are the people who determine whether rollout actually holds.</div>
+    <div class="fld short" contenteditable="true" data-key="c6" data-ph="Ahead: … / Resistant: …"></div>
+  </div>
+
+  <div class="rf"><span>Section C</span><div class="cats"><span>Brand</span><span>Digital</span><span>Growth</span><span>AI</span></div><span>11</span></div>
+</div>
+
+
+<!-- ══════════ 12 SECTION D ══════════ -->
+<div class="page">
+  <div class="rh"><span>The Brief &nbsp;/&nbsp; Section D</span><span>Reverse Brief 001</span></div>
+
+  <div class="sect-head">
+    <div class="letter" style="background:var(--coral)">D</div>
+    <div>
+      <h3 style="margin-bottom:1px">Compliance and risk posture <span class="owner c">Legal / AML lead</span></h3>
+      <p class="xs">The section most likely to change our recommendation. Please pass this page to whoever holds it.</p>
+    </div>
+  </div>
+  <div class="rule tight"></div>
+
+  <div class="q">
+    <div class="q-label">Where has the group landed on AML/CTF enrolment and program design?</div>
+    <div class="opts" data-key="d1">
+      <div class="opt">Enrolled, tailored program live</div>
+      <div class="opt">Enrolled, starter program</div>
+      <div class="opt">Enrolment in progress</div>
+      <div class="opt">Under external advice</div>
+      <div class="opt">Not yet started</div>
+      <div class="opt">Prefer not to state here</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Which entities in the group are captured as reporting entities?</div>
+    <div class="q-help">And is each one enrolled separately, or is there a group approach?</div>
+    <div class="fld tall" contenteditable="true" data-key="d2" data-ph="Entities captured, and how enrolment has been structured…"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Who holds the AML/CTF compliance officer role, and where do they sit?</div>
+    <div class="fld short" contenteditable="true" data-key="d3" data-ph="Name, entity, whether internal or external…"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Where is CDD material stored today, and who can access it?</div>
+    <div class="q-help">Identity documents, source of funds evidence, screening results. Named system, and whether access is restricted by entity or role.</div>
+    <div class="fld tall" contenteditable="true" data-key="d4" data-ph="System, access model, retention approach…"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Has AI use been considered in the group's risk assessment or program documentation?</div>
+    <div class="opts" data-key="d5">
+      <div class="opt">Yes, explicitly addressed</div>
+      <div class="opt">Mentioned in passing</div>
+      <div class="opt">Not considered</div>
+      <div class="opt">Unknown</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Beyond AML, what other obligations shape how data must be handled here?</div>
+    <div class="q-help">Estate agents legislation, credit licensing conditions, legal professional obligations, trust account requirements, Privacy Act, insurer requirements, franchise or network conditions.</div>
+    <div class="fld tall" contenteditable="true" data-key="d6" data-ph="Obligations, and which entity each applies to…"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Is there anything the group would categorically never allow to touch a third-party system?</div>
+    <div class="q-help">This defines the boundary of the sovereign zone. Be absolute rather than cautious.</div>
+    <div class="fld short" contenteditable="true" data-key="d7" data-ph="Absolute exclusions…"></div>
+  </div>
+
+  <div class="rf"><span>Section D</span><div class="cats"><span>Brand</span><span>Digital</span><span>Growth</span><span>AI</span></div><span>12</span></div>
+</div>
+
+
+<!-- ══════════ 13 SECTION E + F ══════════ -->
+<div class="page">
+  <div class="rh"><span>The Brief &nbsp;/&nbsp; Sections E–F</span><span>Reverse Brief 001</span></div>
+
+  <div class="sect-head">
+    <div class="letter" style="background:var(--blue)">E</div>
+    <div>
+      <h3 style="margin-bottom:1px">Systems and stack <span class="owner b">Operations / IT</span></h3>
+      <p class="xs">What actually runs the business, and who holds the keys.</p>
+    </div>
+  </div>
+  <div class="rule tight"></div>
+
+  <div class="q">
+    <div class="q-label">Core systems by function</div>
+    <div class="q-help">CRM, trust accounting, conveyancing platform, finance and broking, marketing and campaign, document management, comms, file storage, automation.</div>
+    <div class="fld xtall" contenteditable="true" data-key="e1" data-ph="Function: system. Include anything built in house…"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Identity and email environment</div>
+    <div class="opts" data-key="e2">
+      <div class="opt">Microsoft 365</div>
+      <div class="opt">Google Workspace</div>
+      <div class="opt">Mixed across entities</div>
+      <div class="opt">Unknown</div>
+    </div>
+    <div class="fld short" contenteditable="true" data-key="e2_note" data-ph="Single sign-on in place? One tenancy or several?" style="margin-top:8px"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Who administers IT, and are they internal or external?</div>
+    <div class="q-help">If external, we would want them across this early rather than late.</div>
+    <div class="fld short" contenteditable="true" data-key="e3" data-ph="Name, arrangement, and how they are likely to receive this…"></div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="sect-head">
+    <div class="letter" style="background:var(--pink)">F</div>
+    <div>
+      <h3 style="margin-bottom:1px">People and adoption <span class="owner">Hannah</span></h3>
+      <p class="xs">Governance fails on people, not on architecture.</p>
+    </div>
+  </div>
+  <div class="rule tight"></div>
+
+  <div class="q">
+    <div class="q-label">Headcount by group: shared services, sales agents, property management, conveyancing, finance, admin</div>
+    <div class="fld short" contenteditable="true" data-key="f1" data-ph="Approximate numbers per group…"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">How does the group normally roll out a new system, and how well does it usually go?</div>
+    <div class="q-help">Whatever pattern already works is the pattern we should use. Whatever failed last time is the thing to avoid.</div>
+    <div class="fld tall" contenteditable="true" data-key="f2" data-ph="Usual approach, and honestly how it lands…"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">What is the realistic appetite for training time?</div>
+    <div class="opts" data-key="f3">
+      <div class="opt">One session, that is it</div>
+      <div class="opt">A short series</div>
+      <div class="opt">Ongoing, if it earns it</div>
+      <div class="opt">Depends on the team</div>
+    </div>
+  </div>
+
+  <div class="rf"><span>Sections E–F</span><div class="cats"><span>Brand</span><span>Digital</span><span>Growth</span><span>AI</span></div><span>13</span></div>
+</div>
+
+
+<!-- ══════════ 14 SECTION G + H ══════════ -->
+<div class="page">
+  <div class="rh"><span>The Brief &nbsp;/&nbsp; Sections G–H</span><span>Reverse Brief 001</span></div>
+
+  <div class="sect-head">
+    <div class="letter">G</div>
+    <div>
+      <h3 style="margin-bottom:1px">Governance and decision rights <span class="owner c">Megan / Josh</span></h3>
+      <p class="xs">Who owns the decision, and who owns it afterwards.</p>
+    </div>
+  </div>
+  <div class="rule tight"></div>
+
+  <div class="q">
+    <div class="q-label">Who needs to believe in this for it to proceed?</div>
+    <div class="q-help">Names and roles. Include anyone who could stop it as well as anyone who could approve it.</div>
+    <div class="fld tall" contenteditable="true" data-key="g1" data-ph="Approvers, influencers, and anyone with a veto…"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Once built, who owns this internally?</div>
+    <div class="q-help">Governance without an owner decays within a quarter. If the honest answer is that nobody has capacity, say so. It changes what we recommend.</div>
+    <div class="fld short" contenteditable="true" data-key="g2" data-ph="Owner, or the reason there isn't one yet…"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Do the independent agency principals get a vote, or does GPH set the standard centrally?</div>
+    <div class="opts" data-key="g3">
+      <div class="opt">GPH sets it centrally</div>
+      <div class="opt">Consultation, then central</div>
+      <div class="opt">Each entity decides</div>
+      <div class="opt">Not yet resolved</div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="sect-head">
+    <div class="letter" style="background:var(--coral)">H</div>
+    <div>
+      <h3 style="margin-bottom:1px">Shape, timing and decision path <span class="owner c">Megan / Josh</span></h3>
+      <p class="xs">So we propose at the right altitude rather than guessing.</p>
+    </div>
+  </div>
+  <div class="rule tight"></div>
+
+  <div class="q">
+    <div class="q-label">Which shape is this, realistically?</div>
+    <div class="q-help">Indicative bands are on the following page. We would rather know now than send a proposal at the wrong altitude and waste a fortnight.</div>
+    <div class="opts" data-key="h1">
+      <div class="opt">Foundation</div>
+      <div class="opt">Growth System</div>
+      <div class="opt">Group Infrastructure</div>
+      <div class="opt">Need to see the numbers first</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Is there a budget already allocated, or would this need to be created?</div>
+    <div class="opts" data-key="h2">
+      <div class="opt">Allocated</div>
+      <div class="opt">Partially</div>
+      <div class="opt">Would need creating</div>
+      <div class="opt">New FY, still open</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Is there a date this needs to be resolved by, and what drives it?</div>
+    <div class="q-help">Board meeting, compliance milestone, new financial year planning, an incident, a competitor move, a recruitment window.</div>
+    <div class="fld short" contenteditable="true" data-key="h3" data-ph="Date, and what sits behind it…"></div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">What would make you decide against proceeding with Antimony specifically?</div>
+    <div class="q-help">The most useful question on the page. We would rather address it directly than find out through silence.</div>
+    <div class="fld tall" contenteditable="true" data-key="h4" data-ph="Reservations, competing options, or anything unresolved…"></div>
+  </div>
+
+  <div class="rf"><span>Sections G–H</span><div class="cats"><span>Brand</span><span>Digital</span><span>Growth</span><span>AI</span></div><span>14</span></div>
+</div>
+<!-- ══════════ 15 SCOPE + INVESTMENT SHAPE ══════════ -->
+<div class="page paper">
+  <div class="rh"><span>Geelong Property Hub × Antimony Studio</span><span>Reverse Brief 001</span></div>
+
+  <div class="eyebrow">Section 08 &nbsp;/&nbsp; Shape</div>
+  <h2>What a proposal would likely cover.</h2>
+  <p class="lede" style="max-width:625px;margin-bottom:18px">
+    Three shapes, so you can tell us which altitude to propose at before we write it. These are bands, not quotes.
+  </p>
+
+  <div class="grid3" style="gap:11px;margin-bottom:16px;align-items:stretch">
+    <div class="block b-white" style="display:flex;flex-direction:column">
+      <div class="eyebrow grey" style="font-size:0.74rem;margin-bottom:6px">Option 01</div>
+      <h4>Foundation</h4>
+      <p class="xs" style="margin-bottom:9px">Governance without build.</p>
+      <p class="sm" style="font-size:0.96rem;line-height:1.5;flex:1">Group-wide AI usage audit. Data flow and entity boundary map. Risk register. Acceptable use policy and staff guidance. Tooling architecture recommendation. Tailored training run for each department and each trading entity, so the boundary is understood where the work actually happens.</p>
+      <div class="rule tight" style="margin:11px 0"></div>
+      <p class="sm" style="font-weight:800;color:var(--ink);font-size:1.12rem">From $30,000 + GST</p>
+      <p class="xs">5 to 7 weeks. You implement.</p>
+    </div>
+
+    <div class="block b-blue" style="display:flex;flex-direction:column;position:relative">
+      <div style="position:absolute;top:-9px;right:14px;background:var(--peach);color:var(--ink);font-size:0.7rem;font-weight:800;letter-spacing:0.09em;text-transform:uppercase;padding:4px 11px;border-radius:20px">Recommended</div>
+      <div class="eyebrow" style="font-size:0.74rem;margin-bottom:6px;color:var(--peach)">Option 02</div>
+      <h4 style="color:var(--cream)">Growth System</h4>
+      <p class="xs" style="margin-bottom:9px;color:rgba(249,243,220,0.6)">Governed layer, live across the three agencies.</p>
+      <p class="sm" style="font-size:0.96rem;line-height:1.5;flex:1;color:rgba(255,255,255,0.88)">Everything in Foundation, plus the deployed access layer with SSO, entity permissions and logging. Entity-scoped knowledge bases for the three agency businesses, Armstrong, Oslo and Oslo Bellarine. Brand and SOP guardrails encoded. Pilot cohort, rollout and training.</p>
+      <div class="rule tight" style="margin:11px 0;background:rgba(249,243,220,0.25)"></div>
+      <p class="sm" style="font-weight:800;color:var(--cream);font-size:1.12rem">From $65,000 + GST</p>
+      <p class="xs" style="color:rgba(249,243,220,0.6)">12 to 16 weeks, phased.</p>
+    </div>
+
+    <div class="block b-white" style="display:flex;flex-direction:column">
+      <div class="eyebrow grey" style="font-size:0.74rem;margin-bottom:6px">Option 03</div>
+      <h4>Group Infrastructure</h4>
+      <p class="xs" style="margin-bottom:9px">Every entity, plus sovereign zone.</p>
+      <p class="sm" style="font-size:0.96rem;line-height:1.5;flex:1">Full rollout across all trading entities including conveyancing and finance. Sovereign zone for CDD workloads. Agent-facing tooling. Embedded optimisation retainer and quarterly governance review.</p>
+      <div class="rule tight" style="margin:11px 0"></div>
+      <p class="sm" style="font-weight:800;color:var(--ink);font-size:1.12rem">From $120,000 + GST</p>
+      <p class="xs">Plus retainer. 6 to 9 months.</p>
+    </div>
+  </div>
+
+  <div class="block b-ink" style="margin-bottom:14px">
+    <p class="sm">These are shapes to calibrate against, not a quote. The proposal will price against the scope confirmed in this document, and we will not put a number in front of your directors that we have not first justified against a defined outcome. If none of the three fits, say so in Section H and we will construct a fourth.</p>
+  </div>
+
+  <div class="q">
+    <div class="q-label">Anything you want explicitly in or out of scope?</div>
+    <div class="fld tall" contenteditable="true" data-key="scope_notes" data-ph="Must be included: … / Must be excluded: …"></div>
+  </div>
+
+  <div class="rf"><span>Scope and investment shape</span><div class="cats"><span>Brand</span><span>Digital</span><span>Growth</span><span>AI</span></div><span>15</span></div>
+</div>
+
+
+<!-- ══════════ 16 DECISION PATH + SIGN-OFF ══════════ -->
+<div class="page dark">
+  <div class="rh"><span>Geelong Property Hub × Antimony Studio</span><span>Reverse Brief 001</span></div>
+
+  <div class="eyebrow">Section 09 &nbsp;/&nbsp; Path</div>
+  <h2 style="color:var(--cream)">What happens next.</h2>
+  <p class="lede" style="max-width:600px;margin-bottom:22px">
+    Four steps. Two of them are ours, two are yours, and the whole thing closes inside four weeks if nothing slips.
+  </p>
+
+  <div class="strip" style="border-top-color:rgba(249,243,220,0.14)">
+    <div class="n" style="color:var(--peach)">01</div>
+    <div>
+      <h4 style="color:var(--cream)">This brief returns &nbsp;<span style="font-weight:600;color:var(--peach)">Fri 31 July</span></h4>
+      <p class="sm">Completed as far as it honestly can be, with Section D reviewed by whoever holds compliance. Gaps marked rather than filled.</p>
+    </div>
+  </div>
+  <div class="strip" style="border-top-color:rgba(249,243,220,0.14)">
+    <div class="n" style="color:var(--peach)">02</div>
+    <div>
+      <h4 style="color:var(--cream)">Group working session &nbsp;<span style="font-weight:600;color:var(--peach)">w/c 3 August</span></h4>
+      <p class="sm">Ninety minutes. We walk the wider team through the infrastructure and the governance model, working from your answers rather than a generic deck. Worth having Megan, the operations lead, IT and your compliance adviser in the room. If the group takes nothing further from us, you still leave with a governance model you can implement yourselves.</p>
+    </div>
+  </div>
+  <div class="strip" style="border-top-color:rgba(249,243,220,0.14)">
+    <div class="n" style="color:var(--peach)">03</div>
+    <div>
+      <h4 style="color:var(--cream)">Written proposal &nbsp;<span style="font-weight:600;color:var(--peach)">within 5 working days</span></h4>
+      <p class="sm">Scoped, priced and phased against the confirmed brief. Structured so it can go to a director without translation.</p>
+    </div>
+  </div>
+  <div class="strip" style="border-top-color:rgba(249,243,220,0.14)">
+    <div class="n" style="color:var(--peach)">04</div>
+    <div>
+      <h4 style="color:var(--cream)">Decision &nbsp;<span style="font-weight:600;color:var(--peach)">by end of August</span></h4>
+      <p class="sm">Held to a date so it does not drift into the spring campaign period, when nobody in this group will have the attention for it.</p>
+    </div>
+  </div>
+
+  <div class="rule" style="background:rgba(249,243,220,0.2)"></div>
+
+  <div class="eyebrow" style="color:var(--peach)">Sign-off</div>
+  <h3 style="color:var(--cream);margin-bottom:12px">Confirmation that this brief reflects the group's position</h3>
+
+  <div class="grid3" style="gap:11px;margin-bottom:12px">
+    <div>
+      <p class="xs" style="color:rgba(249,243,220,0.55);margin-bottom:5px">Completed by</p>
+      <div class="fld short" contenteditable="true" data-key="signoff_name" data-ph="Name"></div>
+    </div>
+    <div>
+      <p class="xs" style="color:rgba(249,243,220,0.55);margin-bottom:5px">Role</p>
+      <div class="fld short" contenteditable="true" data-key="signoff_role" data-ph="Role"></div>
+    </div>
+    <div>
+      <p class="xs" style="color:rgba(249,243,220,0.55);margin-bottom:5px">Date</p>
+      <div class="fld short" contenteditable="true" data-key="signoff_date" data-ph="DD / MM / YYYY"></div>
+    </div>
+  </div>
+  <div>
+    <p class="xs" style="color:rgba(249,243,220,0.55);margin-bottom:5px">Others who contributed, and to which sections</p>
+    <div class="fld short" contenteditable="true" data-key="signoff_contributors" data-ph="Name, role, sections…"></div>
+  </div>
+
+  <div class="rf">
+    <span>Antimony Studio &nbsp;·&nbsp; SBT Consulting Group Pty Ltd &nbsp;·&nbsp; ABN 23 629 815 407</span>
+    <div class="cats"><span>sam@antimonystudio.com</span><span>0487 874 635</span></div>
+    <span>16</span>
+  </div>
+</div>
+
+
+<!-- ══════════ TOOLBAR ══════════ -->
+<div class="bar">
+  <span class="status" id="status">Saved automatically to this device</span>
+  <button class="btn" onclick="copyAll()">Copy responses</button>
+  <button class="btn" onclick="sendIt()">Send to Antimony</button>
+  <button class="btn p" onclick="window.print()">Save as PDF</button>
+</div>
+
+<script>
+(function(){
+  var KEY = 'gph_antimony_reverse_brief_001';
+  var store = {};
+  var saveTimer = null;
+
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ store = {}; }
+
+  function flash(msg){
+    var s = document.getElementById('status');
+    if(!s) return;
+    s.textContent = msg;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function(){ s.textContent = 'Saved automatically to this device'; }, 1800);
+  }
+
+  function persist(){
+    try { localStorage.setItem(KEY, JSON.stringify(store)); flash('Saved'); }
+    catch(e){ flash('Could not save to this browser'); }
+  }
+
+  // ── Text fields ──
+  document.querySelectorAll('.fld[contenteditable]').forEach(function(el){
+    var k = el.getAttribute('data-key');
+    if(k && store[k]) el.textContent = store[k];
+    el.addEventListener('input', function(){
+      store[k] = el.textContent.trim();
+      persist();
+    });
+    el.addEventListener('paste', function(e){
+      e.preventDefault();
+      var t = (e.clipboardData || window.clipboardData).getData('text/plain');
+      document.execCommand('insertText', false, t);
+    });
+  });
+
+  // ── Option pills ──
+  document.querySelectorAll('.opts').forEach(function(grp){
+    var k = grp.getAttribute('data-key');
+    var multi = grp.getAttribute('data-multi') === 'true';
+    var saved = store[k];
+    var sel = multi ? (Array.isArray(saved) ? saved : []) : (saved || null);
+
+    grp.querySelectorAll('.opt').forEach(function(opt){
+      var v = opt.textContent.trim();
+      if(multi ? sel.indexOf(v) > -1 : sel === v) opt.classList.add('on');
+
+      opt.addEventListener('click', function(){
+        if(multi){
+          var i = sel.indexOf(v);
+          if(i > -1){ sel.splice(i,1); opt.classList.remove('on'); }
+          else { sel.push(v); opt.classList.add('on'); }
+          store[k] = sel.slice();
+        } else {
+          grp.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('on'); });
+          if(sel === v){ sel = null; store[k] = null; }
+          else { sel = v; opt.classList.add('on'); store[k] = v; }
+        }
+        persist();
+      });
+    });
+  });
+
+  // ── Build a readable transcript ──
+  function transcript(){
+    var lines = [];
+    lines.push('GEELONG PROPERTY HUB x ANTIMONY STUDIO');
+    lines.push('Reverse Brief 001 — completed responses');
+    lines.push('Generated ' + new Date().toLocaleString('en-AU'));
+    lines.push('');
+
+    var order = [
+      ['CORRECTIONS TO OUR RECORD', ['entity_structure','record_corrections']],
+      ['PRIORITY OUTCOME', ['opportunity_priority','opportunity_priority_note']],
+      ['ARCHITECTURE CONFLICTS', ['architecture_conflicts']],
+      ['A — COMMERCIAL OBJECTIVE', ['a1','a2','a3']],
+      ['B — ENTITY, DATA AND CLIENT JOURNEY', ['b1','b2','b3']],
+      ['C — CURRENT AI REALITY', ['c1','c1_note','c2','c3','c4','c4_note','c5','c6']],
+      ['D — COMPLIANCE AND RISK POSTURE', ['d1','d2','d3','d4','d5','d6','d7']],
+      ['E — SYSTEMS AND STACK', ['e1','e2','e2_note','e3']],
+      ['F — PEOPLE AND ADOPTION', ['f1','f2','f3']],
+      ['G — GOVERNANCE AND DECISION RIGHTS', ['g1','g2','g3']],
+      ['H — SHAPE, TIMING AND DECISION PATH', ['h1','h2','h3','h4']],
+      ['SCOPE NOTES', ['scope_notes']],
+      ['SIGN-OFF', ['signoff_name','signoff_role','signoff_date','signoff_contributors']]
+    ];
+
+    var labels = {};
+    document.querySelectorAll('.q').forEach(function(q){
+      var lab = q.querySelector('.q-label');
+      if(!lab) return;
+      q.querySelectorAll('[data-key]').forEach(function(el){
+        var k = el.getAttribute('data-key');
+        if(!labels[k]) labels[k] = lab.textContent.trim();
+      });
+    });
+    labels['signoff_name'] = 'Completed by';
+    labels['signoff_role'] = 'Role';
+    labels['signoff_date'] = 'Date';
+    labels['signoff_contributors'] = 'Other contributors';
+
+    order.forEach(function(block){
+      var head = block[0], keys = block[1], any = false, chunk = [];
+      keys.forEach(function(k){
+        var v = store[k];
+        if(v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length)) return;
+        any = true;
+        chunk.push((labels[k] || k) + '\n' + (Array.isArray(v) ? v.join(', ') : v) + '\n');
+      });
+      if(any){ lines.push('── ' + head + ' ──'); lines.push(''); lines = lines.concat(chunk); }
+    });
+
+    if(lines.length <= 4) lines.push('No responses recorded yet.');
+    return lines.join('\n');
+  }
+
+  window.copyAll = function(){
+    var t = transcript();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ flash('Responses copied to clipboard'); },
+        function(){ fallbackCopy(t); });
+    } else { fallbackCopy(t); }
+  };
+
+  function fallbackCopy(t){
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); flash('Responses copied to clipboard'); }
+    catch(e){ flash('Copy failed — select and copy manually'); }
+    document.body.removeChild(ta);
+  }
+
+  window.sendIt = function(){
+    var t = transcript();
+    var subject = 'Reverse Brief 001 — Geelong Property Hub responses';
+    var href = 'mailto:sam@antimonystudio.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(t.slice(0, 1800));
+    window.location.href = href;
+    setTimeout(function(){ flash('Draft opened. Full responses also copied.'); window.copyAll(); }, 600);
+  };
+})();
+</script>
+</body>
+</html>
